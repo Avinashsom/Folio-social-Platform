@@ -25,7 +25,14 @@ const loopSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: "users"
         }
+    ],
+    loops: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "users"
+        }
     ]
+    
 }, {
     timestamps: true
 })
