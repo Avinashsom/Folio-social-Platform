@@ -47,6 +47,18 @@ const userSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: "posts"
         }
+    ],
+    loops: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "loops"
+        }
+    ],
+    story: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "stories"
+        }
     ]
 
     
