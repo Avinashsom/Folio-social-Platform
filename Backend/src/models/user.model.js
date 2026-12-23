@@ -25,17 +25,22 @@ const userSchema = new mongoose.Schema({
     followers: [
         {
             type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
+            ref: "users",
             required: true
         }
     ],
     following: [
         {
             type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
+            ref: "users",
             required: true
         }
     ]
 },{
     timestamps: true
 })
+
+
+const userModel = mongoose.model("users", userSchema)
+
+export default userModel;
