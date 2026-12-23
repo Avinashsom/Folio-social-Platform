@@ -4,8 +4,10 @@ const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URL);
         console.log("DB is connected succesfully")
+        console.log(`MongoDB connected: ${mongoose.connection.host}`);
     } catch (error) {
-        console.log(error)
+        console.log(error);
+        process.exit(1);
     }    
 }
 
