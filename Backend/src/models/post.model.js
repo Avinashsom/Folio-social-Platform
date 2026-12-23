@@ -30,7 +30,6 @@ const postSchema = mongoose.Schema({
             ref: "users"
         }
     ],
-
 })
 
 const postModel = mongoose.model("posts", postSchema)
