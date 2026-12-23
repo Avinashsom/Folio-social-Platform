@@ -33,7 +33,7 @@ export const Signup = async (req, res) => {
 
 
     } catch (error) {
-        res.status(500).json({ message: `signup error ${error}` });
+        res.status(500).json({ message: `Signup error  ${error}` });
     }
 
 } 
