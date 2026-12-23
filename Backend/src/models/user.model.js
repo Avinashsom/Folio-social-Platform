@@ -35,7 +35,21 @@ const userSchema = new mongoose.Schema({
             ref: "users",
             required: true
         }
+    ],
+    posts: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "posts"
+        }
+    ],
+    saved: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "posts"
+        }
     ]
+
+    
 },{
     timestamps: true
 })
