@@ -36,7 +36,7 @@ export const signUp = async (req, res) => {
         res.status(500).json({ message: `Signup error  ${error}` });
     }
 
-} 
+}
 
 
 export const signIn = async (req, res) => {
@@ -77,6 +77,15 @@ export const signIn = async (req, res) => {
         return res.status(500).json({
             message: "sign In error"
         })
+    }
+}
+
+export const signOut = async (req, res) => {
+    try {
+        res.clearCookie("token");
+        return res.status(200).json({ message: "User logged out successfully" });
+    } catch (error) {
+        return res.status(500).json({ message: `Sign out error ${error}` });
     }
 }
 
