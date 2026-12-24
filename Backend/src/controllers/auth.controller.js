@@ -1,16 +1,17 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
+import  genToken  from "../config/token.js";
 
 export const signUp = async (req, res) => {
     try {
         const { name, email, password, userName } = req.body;
-        const findByEmail = await User.findOne(email);
+        const findByEmail = await User.findOne({ email: email });
 
         if (findByEmail) {
-            return res.status(400).json({ message: "Email alerady exist" });
+            return res.status(400).json({ message: "Email already exist" });
         }
 
-        const findByUserName = await User.findOne(userName);
+        const findByUserName = await User.findOne({ userName: userName });
 
         if (findByUserName) {
             return res.status(400).json({ message: "Username already exist" })
@@ -60,7 +61,7 @@ export const signIn = async (req, res) => {
             })
         }
 
-        const token = await getToken(user._id)
+        const token = await genToken(user._id)
 
         res.cookie("token", token, {
             httpOnly: true,
