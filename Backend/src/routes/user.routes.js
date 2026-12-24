@@ -1,4 +1,4 @@
-import express from express
+import express from "express"
 
 import { getCurrentUser } from "../controllers/user.controller.js"
 import { isAuth } from "../middlewares/auth.middleware.js"
