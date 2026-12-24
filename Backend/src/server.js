@@ -12,11 +12,13 @@ app.use(cookieParser())
 
 
 //Routes
-import authRoute from './routes/auth.js'
+import authRoute from './routes/auth.routes.js'
+import userRouter from './routes/user.routes.js';
 
 
 //api
 app.use("/api/auth", authRoute)
+app.use("/api/user", userRouter)
 
 
 
