@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 
-const serverUrl = (import.meta.env.VITE_SERVER_URL || 'http://localhost:8000').replace(/\/$/, '')
+const serverUrl = (import.meta.env.VITE_SERVER_URL || 'http://localhost:5000').replace(/\/$/, '')
 
 function SignUp() {
   const [form, setForm] = useState({ name: '', userName: '', email: '', password: '' })
@@ -77,7 +77,7 @@ function SignUp() {
           <form className="mt-8 space-y-5" onSubmit={handleSignUp}>
             {[
               ['name', 'Name', 'text', 'Ada Lovelace'],
-              ['username', 'Username', 'text', 'adalovelace'],
+              ['userName', 'Username', 'text', 'adalovelace'],
               ['email', 'Email', 'email', 'you@example.com'],
               ['password', 'Password', 'password', 'At least 8 characters'],
             ].map(([field, label, type, placeholder]) => (
@@ -90,7 +90,7 @@ function SignUp() {
                   autoComplete={
                     field === 'name'
                       ? 'name'
-                      : field === 'username'
+                      : field === 'userName'
                         ? 'username'
                         : field === 'email'
                           ? 'email'
