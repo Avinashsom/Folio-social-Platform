@@ -46,46 +46,55 @@ export const signUp = async (req, res) => {
 
 
 export const signIn = async (req, res) => {
-
     try {
-        const { password, username } = req.body
+        const { password, userName } = req.body;
 
-        const user = await User.findOne({ username })
+        // Find user using the correct MongoDB field
+        const user = await User.findOne({
+            userName: userName,
+        });
 
         if (!user) {
             return res.status(400).json({
-                message: "User is not found"
-            })
+                message: "User is not found",
+            });
         }
 
-        const isMatch = await bcrypt.compare(password, user.password)
+        // Compare entered password with the stored hashed password
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
             return res.status(400).json({
-                message: "Password is Invalid!"
-            })
+                message: "Password is Invalid!",
+            });
         }
 
-        const token = await genToken(user._id)
+        const token = await genToken(user._id);
 
         res.cookie("token", token, {
             httpOnly: true,
             maxAge: 10 * 365 * 24 * 60 * 60 * 1000,
-            secure: false,
-            sameSite: "Strict"
-        })
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+        });
 
         return res.status(200).json({
-            message: "user logged IN",
-            user
-        })
+            message: "User logged in successfully",
+            user: {
+                _id: user._id,
+                name: user.name,
+                userName: user.userName,
+                email: user.email,
+            },
+        });
     } catch (error) {
-        return res.status(500).json({
-            message: "sign In error"
-        })
-    }
-}
+        console.error("Signin error:", error);
 
+        return res.status(500).json({
+            message: "Sign in failed",
+        });
+    }
+};
 export const signOut = async (req, res) => {
     try {
         res.clearCookie("token");
@@ -96,12 +105,12 @@ export const signOut = async (req, res) => {
 }
 
 
-export const sendOtp = async(req, res) => {
+export const sendOtp = async (req, res) => {
     try {
         const { email } = req.body;
         const user = await User.findOne({ email });
 
-        if(!user) {
+        if (!user) {
             return res.status(404).json({ message: "User not found" });
         }
 
@@ -119,7 +128,7 @@ export const sendOtp = async(req, res) => {
     } catch (error) {
         return res.status(500).json({ message: `Error sending OTP ${error}` });
     }
-};
+}
 
 export const verifyOtp = async(req, res) => {
     try {
