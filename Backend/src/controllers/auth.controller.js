@@ -95,3 +95,28 @@ export const signOut = async (req, res) => {
 }
 
 
+export const sendOtp = async(req, res) => {
+    try {
+        const { email } = req.body;
+        const user = await User.findOne({ email });
+
+        if(!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        const otpExpiry = new Date(Date.now() + 10 * 60 * 1000); // OTP valid for 10 minutes
+
+        user.resetOtp = otp;
+        user.resetOtpExpiry = otpExpiry;
+        await user.save();
+
+        // Send OTP via email
+        await sendEmail(email, otp);
+
+        return res.status(200).json({ message: "OTP sent successfully" });
+    } catch (error) {
+        return res.status(500).json({ message: `Error sending OTP ${error}` });
+    }
+};
+
