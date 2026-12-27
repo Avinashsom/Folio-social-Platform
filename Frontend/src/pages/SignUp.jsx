@@ -22,7 +22,7 @@ function SignUp() {
         `${serverUrl}/api/auth/signup`,
         {
           name: form.name,
-          userName: form.username,
+          userName: form.userName,
           email: form.email,
           password: form.password,
         },
