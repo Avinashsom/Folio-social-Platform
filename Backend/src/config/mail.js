@@ -1,26 +1,39 @@
 import nodemailer from "nodemailer";
+import "dotenv/config";
 
-// Create a transporter using SMTP
+const email = process.env.SMTP_EMAIL?.trim();
+const password = process.env.SMTP_PASS?.trim();
+
+if (!email || !password) {
+    throw new Error(
+        "Missing SMTP credentials. Check SMTP_EMAIL and SMTP_PASS in .env"
+    );
+}
+
 const transporter = nodemailer.createTransport({
-    service: "Gmail",
-    port: 465,
-    secure: true, // use SSL
+    service: "gmail",
     auth: {
-        user: process.env.SMTP_EMAIL,
-        pass: process.env.SMTP_PASS,
+        user: email,
+        pass: password,
     },
 });
 
-const sendEmail = async (to, otp) => {
+export const sendEmail = async (to, otp) => {
     try {
         const info = await transporter.sendMail({
-            from: process.env.SMTP_EMAIL, // sender address
-            to, // list of recipients
-            subject: "Reset Password OTP", // subject line
-            text: `Your OTP for resetting password is: ${otp}`, // plain text body
-            html: `<p>Your OTP for resetting password is: <strong>${otp}</strong></p>`, // HTML body
+            from: email,
+            to,
+            subject: "Reset Password OTP",
+            text: `Your OTP for resetting your password is: ${otp}`,
+            html: `<p>Your OTP for resetting your password is: <strong>${otp}</strong></p>`,
         });
+
+        console.log("Email sent:", info.messageId);
+        return info;
     } catch (error) {
-        console.error("Error sending email:", error);
+        console.error("Error sending email:", error.message);
+        throw error;
     }
 };
+
+export default transporter;

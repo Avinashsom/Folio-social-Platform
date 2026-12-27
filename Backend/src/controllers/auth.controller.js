@@ -1,6 +1,7 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import genToken from "../config/token.js";
+import { sendEmail } from "../config/mail.js";
 
 export const signUp = async (req, res) => {
     try {
@@ -126,5 +127,112 @@ export const sendOtp = async (req, res) => {
         return res.status(200).json({ message: "OTP sent successfully" });
     } catch (error) {
         return res.status(500).json({ message: `Error sending OTP ${error}` });
+    }
+};
+
+
+export const verifyOtp = async (req, res) => {
+    try {
+        const { email, otp } = req.body;
+
+        if (!email || !otp) {
+            return res.status(400).json({
+                message: "Email and OTP are required",
+            });
+        }
+
+        const user = await User.findOne({ email: email.trim() });
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        if (!user.resetOtp || !user.resetOtpExpiry) {
+            return res.status(400).json({
+                message: "OTP not found. Please request a new OTP",
+            });
+        }
+
+        if (user.resetOtp !== String(otp)) {
+            return res.status(400).json({
+                message: "Invalid OTP",
+            });
+        }
+
+        if (new Date(user.resetOtpExpiry).getTime() <= Date.now()) {
+            return res.status(400).json({
+                message: "OTP has expired. Please request a new OTP",
+            });
+        }
+
+        user.resetOtp = undefined;
+        user.resetOtpExpiry = undefined;
+        user.isOtpVerified = true;
+
+        await user.save();
+
+        return res.status(200).json({
+            message: "OTP verified successfully",
+        });
+
+    } catch (error) {
+        console.error("Verify OTP error:", error);
+
+        return res.status(500).json({
+            message: "Error verifying OTP",
+        });
+    }
+};
+
+
+export const resetPassword = async (req, res) => {
+    try {
+        const { email, newPassword } = req.body;
+
+        if (!email || !newPassword) {
+            return res.status(400).json({
+                message: "Email and new password are required",
+            });
+        }
+
+        if (newPassword.length < 8) {
+            return res.status(400).json({
+                message: "Password must contain at least 8 characters",
+            });
+        }
+
+        const user = await User.findOne({
+            email: email.trim(),
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        if (!user.isOtpVerified) {
+            return res.status(400).json({
+                message: "OTP verification required. Please verify your OTP again",
+            });
+        }
+
+        user.password = await bcrypt.hash(newPassword, 10);
+        user.isOtpVerified = false;
+
+        await user.save();
+
+        return res.status(200).json({
+            message: "Password reset successfully",
+        });
+
+    } catch (error) {
+        console.error("Reset password error:", error);
+
+        return res.status(500).json({
+            message: "Error resetting password",
+        });
     }
 };
