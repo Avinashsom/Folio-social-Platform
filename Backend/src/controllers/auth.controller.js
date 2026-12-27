@@ -1,10 +1,10 @@
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
-import  genToken  from "../config/token.js";
+import genToken from "../config/token.js";
 
 export const signUp = async (req, res) => {
     try {
-        const { name, email, password, userName } = req.body;
+        const { name, userName, email, password } = req.body;
         const findByEmail = await User.findOne({ email: email });
 
         if (findByEmail) {
@@ -34,7 +34,11 @@ export const signUp = async (req, res) => {
 
 
     } catch (error) {
-        res.status(500).json({ message: `Signup error  ${error}` });
+        console.error("Signup error:", error);
+
+        return res.status(500).json({
+            message: error.message || "Signup failed"
+        });
     }
 
 }
