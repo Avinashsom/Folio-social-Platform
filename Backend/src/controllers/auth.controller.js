@@ -120,3 +120,51 @@ export const sendOtp = async(req, res) => {
     }
 };
 
+export const verifyOtp = async(req, res) => {
+    try {
+        const { email, otp } = req.body;
+        const user = await User.findOne({ email });
+
+        if(!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        if(user.resetOtp !== otp || user.resetOtpExpiry < Date.now()) {
+            return res.status(400).json({ message: "Invalid or expired OTP" });
+        }
+
+        user.isOtpVerified = true;
+        user.resetOtp = undefined;
+        user.resetOtpExpiry = undefined;
+
+        await user.save();
+
+        return res.status(200).json({ message: "OTP verified successfully" });
+    } catch (error) {
+        return res.status(500).json({ message: `Error verifying OTP ${error}` });
+    }
+};
+
+export const resetPassword = async(req, res) => {
+    try {
+        const { email, newPassword } = req.body;
+        const user = await User.findOne({ email });
+
+        if(!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        if(!user.isOtpVerified) {
+            return res.status(400).json({ message: "OTP not verified" });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        user.password = hashedPassword;
+        user.isOtpVerified = false; // Reset OTP verification status
+        await user.save();
+
+        return res.status(200).json({ message: "Password reset successfully" });
+    } catch (error) {
+        return res.status(500).json({ message: `Error resetting password ${error}` });
+    }
+};
