@@ -74,6 +74,7 @@ function ForgetPassword() {
         <p className="text-xs uppercase tracking-[0.18em] text-[#9bb8c6]">Collect · Connect · Come back</p>
       </aside>
 
+
       <section className="flex min-h-screen items-center justify-center px-6 py-12 sm:px-12 lg:px-20">
         <div className="w-full max-w-sm">
           <a href="/signin" className="mb-10 inline-block font-serif text-3xl tracking-tight text-white md:hidden">
