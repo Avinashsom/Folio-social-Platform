@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import axios from 'axios'
 
-const serverUrl = (import.meta.env.VITE_SERVER_URL || 'http://localhost:5000').replace(/\/$/, '')
+const serverUrl = (import.meta.env.VITE_SERVER_URL || 'http://localhost:8000').replace(/\/$/, '')
 
 function SignUp() {
-  const [form, setForm] = useState({ name: '', username: '', email: '', password: '' })
+  const [form, setForm] = useState({ name: '', userName: '', email: '', password: '' })
   const [feedback, setFeedback] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
 

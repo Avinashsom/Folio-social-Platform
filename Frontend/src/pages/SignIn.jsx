@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function SignIn() {
   const [formData, setFormData] = useState({ email: '', password: '' })
+  const navigate = useNavigate()
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -68,7 +70,7 @@ function SignIn() {
                 <label className="text-xs font-medium uppercase tracking-[0.12em] text-[#b6c0c4]" htmlFor="password">
                   Password
                 </label>
-                <a className="text-xs text-[#8cb5c9] transition hover:text-[#c0d8e2]" href="#">
+                <a className="text-xs text-[#8cb5c9] transition hover:text-[#c0d8e2]" href="#" onClick={()=> navigate('/forget-password')}>
                   Forgot password?
                 </a>
               </div>
