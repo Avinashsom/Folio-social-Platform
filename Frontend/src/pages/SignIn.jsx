@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 const serverUrl = (
-  import.meta.env.VITE_SERVER_URL || 'http://localhost:5000'
+  import.meta.env.VITE_SERVER_URL || 'http://localhost:8000'
 ).replace(/\/$/, '')
 
 function SignIn() {
