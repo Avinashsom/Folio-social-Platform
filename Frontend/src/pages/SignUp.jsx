@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import axios from 'axios'
+import { useNavigate } from 'react-router-dom'
+import { useDispatch } from 'react-redux'
+import { setUserData } from '../redux/userSlice'
 
 const serverUrl = (import.meta.env.VITE_SERVER_URL || 'http://localhost:8000').replace(/\/$/, '')
 
@@ -7,6 +10,8 @@ function SignUp() {
   const [form, setForm] = useState({ name: '', userName: '', email: '', password: '' })
   const [feedback, setFeedback] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
 
   const handleChange = (event) => {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }))
@@ -18,7 +23,7 @@ function SignUp() {
     setIsSubmitting(true)
 
     try {
-      await axios.post(
+      const response = await axios.post(
         `${serverUrl}/api/auth/signup`,
         {
           name: form.name,
@@ -28,6 +33,7 @@ function SignUp() {
         },
         { withCredentials: true },
       )
+      dispatch(setUserData(response.data.user))
       setFeedback({ type: 'success', message: 'Account created. You can sign in now.' })
     } catch (error) {
       setFeedback({
