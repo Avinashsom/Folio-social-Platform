@@ -66,7 +66,7 @@ const userSchema = new mongoose.Schema({
     resetOtpExpiry: {
         type: Date
     },
-    idOtpVerified: {
+    isOtpVerified: {
         type: Boolean,
         default: false
     }
