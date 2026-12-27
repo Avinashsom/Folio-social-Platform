@@ -11,16 +11,12 @@ const transporter = nodemailer.createTransport({
     },
 });
 
-const sendEmail = async (to, otp) => {
-    try {
-        const info = await transporter.sendMail({
-            from: process.env.SMTP_EMAIL, // sender address
-            to, // list of recipients
-            subject: "Reset Password OTP", // subject line
-            text: `Your OTP for resetting password is: ${otp}`, // plain text body
-            html: `<p>Your OTP for resetting password is: <strong>${otp}</strong></p>`, // HTML body
-        });
-    } catch (error) {
-        console.error("Error sending email:", error);
-    }
+export const sendEmail = async (to, otp) => {
+    return transporter.sendMail({
+        from: process.env.SMTP_EMAIL,
+        to,
+        subject: "Reset Password OTP",
+        text: `Your OTP for resetting password is: ${otp}`,
+        html: `<p>Your OTP for resetting password is: <strong>${otp}</strong></p>`,
+    });
 };
