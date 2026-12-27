@@ -59,7 +59,17 @@ const userSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: "stories"
         }
-    ]
+    ],
+    resetOtp: {
+        type: String
+    },
+    resetOtpExpiry: {
+        type: Date
+    },
+    idOtpVerified: {
+        type: Boolean,
+        default: false
+    }
 
     
 },{
